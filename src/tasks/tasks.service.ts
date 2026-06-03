@@ -14,8 +14,14 @@ export class TasksService {
     });
   }
 
-  async findAll(): Promise<Task[]> {
+  async findAll(done?: string): Promise<Task[]> {
+    const filter =
+      done === undefined
+        ? {}
+        : { done: done === 'true' };
+
     return this.prisma.task.findMany({
+      where: filter,
       orderBy: { createdAt: 'desc' },
     });
   }
